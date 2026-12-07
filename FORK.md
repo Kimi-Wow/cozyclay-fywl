@@ -23,6 +23,7 @@
 | 2026-12-07 | `mcp/live-hub.mjs` | 修改：环境变量 `COZYCLAY_LIVE_ALLOWED_ORIGINS` 列出的来源（如内网工作站）也可以作为编辑器连接本地 MCP；默认行为不变 |
 | 2026-12-07 | `tools/fywl/deploy/` | 新增：内网工作站静态部署（构建脚本、Python 静态服务、systemd 用户服务） |
 | 2026-12-07 | `tools/fywl/mcp-workstation.sh` | 新增：给 AI 客户端用的本地 MCP 启动脚本，放行工作站上的 Studio |
+| 2026-12-07 | `index.html`、`app/index.html` 等 7 个页面 | 修改：删除上游官网的 Cloudflare Web Analytics 统计脚本，内网部署不向外发访问数据 |
 
 ## 使用
 
