@@ -15,6 +15,8 @@
   <a href="README.ru.md">Русский</a>
 </p>
 
+> **cozyclay-fywl** is an unofficial modified version of [CozyClay](https://github.com/HaD0Yun/CozyClay) by HaD0Yun, licensed under AGPL-3.0-or-later. See [FORK.md](FORK.md) for the upstream commit and our changes.
+
 <h1 align="center">Block the shot in 3D, then generate it</h1>
 
 <p align="center">

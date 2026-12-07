@@ -15,6 +15,8 @@
   <a href="README.ru.md">Русский</a>
 </p>
 
+> **cozyclay-fywl** 是 HaD0Yun 所作 [CozyClay](https://github.com/HaD0Yun/CozyClay) 的非官方修改版，采用 AGPL-3.0-or-later 许可证。上游版本和我们的改动见 [FORK.md](FORK.md)。
+
 <h1 align="center">先在 3D 里排好镜头，再去生成</h1>
 
 <p align="center">
