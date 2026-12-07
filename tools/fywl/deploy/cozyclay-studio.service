@@ -1,0 +1,12 @@
+# cozyclay-fywl: systemd *user* unit (no sudo). Install: see tools/fywl/deploy/deploy.sh
+[Unit]
+Description=cozyclay-fywl Studio (static, LAN)
+After=network-online.target
+
+[Service]
+ExecStart=/usr/bin/python3 %h/cozyclay-fywl/serve.py %h/cozyclay-fywl/current 8090
+Restart=on-failure
+RestartSec=3
+
+[Install]
+WantedBy=default.target

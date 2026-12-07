@@ -39,6 +39,11 @@ const mutationCommands = new Set([
 	"import_asset",
 ]);
 
+// cozyclay-fywl: exact extra origins (scheme://host:port) allowed to connect as an editor.
+function extraEditorOrigins() {
+	return (process.env.COZYCLAY_LIVE_ALLOWED_ORIGINS ?? "").split(",").map((value) => value.trim().replace(/\/+$/, "")).filter(Boolean);
+}
+
 export class LiveMutationUncertainError extends Error {
 	code = "UNCERTAIN_APPLY";
 }
@@ -362,6 +367,9 @@ export class LiveHub {
 			try {
 				const parsed = new URL(origin);
 				allowed = parsed.protocol === "http:" && (parsed.hostname === "127.0.0.1" || parsed.hostname === "localhost");
+				// cozyclay-fywl: a Studio served from the team workstation (e.g. http://192.168.3.210:8090) may
+				// drive this local hub when its exact origin is listed in COZYCLAY_LIVE_ALLOWED_ORIGINS (comma-separated).
+				if (!allowed) allowed = extraEditorOrigins().includes(parsed.origin);
 			} catch {
 				allowed = false;
 			}

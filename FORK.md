@@ -20,13 +20,20 @@
 | 2026-12-07 | `.env` | 新增：把 AGPL 源码链接指向本仓库 |
 | 2026-12-07 | `tools/fywl/start-studio.sh` | 新增：关闭遥测和更新检查、固定端口的启动脚本 |
 | 2026-12-07 | `tools/fywl/cclay-live.sh` | 新增：命令行控制 Studio（`cozyclay live`）的包装脚本 |
+| 2026-12-07 | `mcp/live-hub.mjs` | 修改：环境变量 `COZYCLAY_LIVE_ALLOWED_ORIGINS` 列出的来源（如内网工作站）也可以作为编辑器连接本地 MCP；默认行为不变 |
+| 2026-12-07 | `tools/fywl/deploy/` | 新增：内网工作站静态部署（构建脚本、Python 静态服务、systemd 用户服务） |
+| 2026-12-07 | `tools/fywl/mcp-workstation.sh` | 新增：给 AI 客户端用的本地 MCP 启动脚本，放行工作站上的 Studio |
 
 ## 使用
 
 ```bash
 tools/fywl/start-studio.sh          # 启动 Studio：http://127.0.0.1:5209/app/
 tools/fywl/cclay-live.sh status     # 命令行控制 Studio
+tools/fywl/deploy/deploy.sh         # 构建已提交的代码并部署到内网工作站：http://192.168.3.210:8090/app/
+tools/fywl/mcp-workstation.sh       # 本地 MCP，连接工作站上的 Studio
 ```
+
+内网地址不是 HTTPS，每台电脑的 Chrome 要先在 `chrome://flags/#unsafely-treat-insecure-origin-as-secure` 里加入 `http://192.168.3.210:8090` 并启用，否则 Studio 无法运行。
 
 ---
 
